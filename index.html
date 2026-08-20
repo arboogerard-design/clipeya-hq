@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>CLIPEYA — HQ</title>
+<style>
+  :root{
+    --bg:#0a0c12;
+    --surface:#12151f;
+    --surface2:#181c2a;
+    --border:#242a3d;
+    --text:#e9ebf4;
+    --muted:#8b92a8;
+    --accent:#8b7bff;
+    --accent2:#4dd6c1;
+    --ok:#3ddc97;
+    --warn:#f5b453;
+    --hot:#ff6b7a;
+    --radius:14px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-size:15px;
+    line-height:1.5;
+    min-height:100vh;
+    background-image:
+      radial-gradient(900px 400px at 85% -10%, rgba(139,123,255,.10), transparent 60%),
+      radial-gradient(700px 350px at -10% 5%, rgba(77,214,193,.07), transparent 60%);
+    background-repeat:no-repeat;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:20px 16px 64px}
+
+  /* ---------- header ---------- */
+  header{padding:14px 0 6px}
+  .brand{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+  h1{
+    font-size:clamp(26px,6vw,40px);
+    font-weight:800;
+    letter-spacing:-.02em;
+    background:linear-gradient(92deg,var(--text) 30%,var(--accent) 75%,var(--accent2));
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;color:transparent;
+  }
+  .tag{color:var(--muted);font-size:13px}
+  .statbar{
+    display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:18px 0 6px;
+  }
+  .stat{
+    background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+    padding:12px 14px;
+  }
+  .stat b{display:block;font-size:22px;font-weight:800;letter-spacing:-.01em}
+  .stat span{font-size:12px;color:var(--muted)}
+  .stat .a{color:var(--accent)} .stat .g{color:var(--ok)} .stat .c{color:var(--accent2)} .stat .w{color:var(--warn)}
+
+  /* ---------- sections ---------- */
+  section{margin-top:34px}
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+  h2{font-size:16px;font-weight:800;letter-spacing:.10em;text-transform:uppercase}
+  h2 .n{color:var(--accent);margin-right:8px;font-feature-settings:"tnum"}
+  .sec-sub{font-size:12.5px;color:var(--muted)}
+
+  .card{
+    background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+    padding:16px;
+  }
+
+  /* ---------- kanban ---------- */
+  .flow{
+    display:flex;gap:6px;align-items:center;flex-wrap:wrap;
+    font-size:12px;color:var(--muted);margin-bottom:14px;
+  }
+  .flow .step{background:var(--surface2);border:1px solid var(--border);border-radius:999px;padding:3px 10px;color:var(--text)}
+  .flow .arr{color:var(--accent)}
+  .board{
+    display:flex;gap:12px;overflow-x:auto;padding-bottom:10px;
+    scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;
+  }
+  .col{
+    flex:0 0 240px;min-width:240px;scroll-snap-align:start;
+    background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+    padding:12px;display:flex;flex-direction:column;gap:10px;
+  }
+  .col-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:8px;border-bottom:2px solid var(--border)}
+  .col-head h3{font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .col:nth-child(1) .col-head{border-color:#5a6377}
+  .col:nth-child(2) .col-head{border-color:var(--accent)}
+  .col:nth-child(3) .col-head{border-color:var(--accent2)}
+  .col:nth-child(4) .col-head{border-color:var(--warn)}
+  .col:nth-child(5) .col-head{border-color:var(--ok)}
+  .count{
+    font-size:11px;font-weight:700;color:var(--muted);
+    background:var(--surface2);border:1px solid var(--border);border-radius:999px;
+    min-width:22px;text-align:center;padding:1px 7px;
+  }
+  .kcard{
+    background:var(--surface2);border:1px solid var(--border);border-radius:10px;
+    padding:10px 12px;
+  }
+  .kcard .name{font-weight:700;font-size:14px}
+  .kcard .note{font-size:12px;color:var(--muted);margin-top:2px}
+  .kcard .acts{display:flex;gap:6px;margin-top:9px}
+  .kcard button{
+    flex:1;background:var(--surface);border:1px solid var(--border);color:var(--text);
+    border-radius:8px;padding:5px 0;font-size:13px;cursor:pointer;line-height:1;
+  }
+  .kcard button:hover{border-color:var(--accent)}
+  .kcard button.del{flex:0 0 34px;color:var(--hot)}
+  .kcard button:disabled{opacity:.25;cursor:default}
+  .empty{font-size:12px;color:var(--muted);text-align:center;padding:14px 0;border:1px dashed var(--border);border-radius:10px}
+
+  .addform{margin-top:14px}
+  .addform .fields{display:flex;flex-direction:column;gap:8px}
+  .addform input{
+    background:var(--surface2);border:1px solid var(--border);border-radius:10px;
+    color:var(--text);padding:10px 12px;font-size:14px;width:100%;
+  }
+  .addform input::placeholder{color:var(--muted)}
+  .addform input:focus{outline:none;border-color:var(--accent)}
+  .btn-add{
+    margin-top:8px;width:100%;
+    background:linear-gradient(92deg,var(--accent),#6a5ae0);
+    border:none;border-radius:10px;color:#fff;font-weight:700;font-size:14px;
+    padding:11px 0;cursor:pointer;
+  }
+  .btn-add:active{transform:translateY(1px)}
+
+  /* ---------- demos ---------- */
+  .demo-card{display:flex;flex-direction:column;gap:10px}
+  .demo-top{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+  .demo-name{font-weight:800;font-size:16px}
+  .pill{
+    font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+    border-radius:999px;padding:3px 10px;white-space:nowrap;
+  }
+  .pill.ok{background:rgba(61,220,151,.12);color:var(--ok);border:1px solid rgba(61,220,151,.35)}
+  .pill.warn{background:rgba(245,180,83,.10);color:var(--warn);border:1px solid rgba(245,180,83,.35)}
+  .demo-meta{font-size:13px;color:var(--muted)}
+  .btn-link{
+    display:inline-block;text-align:center;text-decoration:none;
+    background:var(--surface2);border:1px solid var(--accent);color:var(--accent);
+    border-radius:10px;padding:10px 18px;font-weight:700;font-size:14px;
+  }
+  .btn-link:hover{background:rgba(139,123,255,.12)}
+
+  /* ---------- TTs ---------- */
+  .tt-grid{display:grid;grid-template-columns:1fr;gap:10px}
+  .tt{
+    background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+    padding:14px 16px;display:flex;flex-direction:column;gap:6px;
+  }
+  .tt-top{display:flex;justify-content:space-between;gap:10px;align-items:center}
+  .tt-id{font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--accent2)}
+  .tt-title{font-weight:700;font-size:14px}
+  .tt-hook{
+    font-size:14px;color:var(--text);
+    background:var(--surface2);border-left:3px solid var(--accent);
+    border-radius:0 8px 8px 0;padding:7px 10px;font-style:italic;
+  }
+  .tt-beats{font-size:12px;color:var(--muted)}
+  .st{
+    cursor:pointer;user-select:none;font-size:11px;font-weight:700;letter-spacing:.04em;
+    border-radius:999px;padding:4px 11px;white-space:nowrap;border:1px solid;
+  }
+  .st[data-s="0"]{color:var(--muted);border-color:var(--border);background:var(--surface2)}
+  .st[data-s="1"]{color:var(--warn);border-color:rgba(245,180,83,.4);background:rgba(245,180,83,.08)}
+  .st[data-s="2"]{color:var(--accent2);border-color:rgba(77,214,193,.4);background:rgba(77,214,193,.08)}
+  .st[data-s="3"]{color:var(--ok);border-color:rgba(61,220,151,.4);background:rgba(61,220,151,.08)}
+
+  /* ---------- setup ---------- */
+  .setup-list{display:flex;flex-direction:column;gap:8px}
+  .chk{
+    display:flex;align-items:center;gap:12px;cursor:pointer;
+    background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+    padding:12px 14px;
+  }
+  .chk input{
+    appearance:none;-webkit-appearance:none;flex:0 0 22px;height:22px;
+    border:2px solid var(--border);border-radius:7px;background:var(--surface2);
+    cursor:pointer;position:relative;
+  }
+  .chk input:checked{background:var(--ok);border-color:var(--ok)}
+  .chk input:checked::after{
+    content:"✓";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    color:#08130d;font-weight:900;font-size:14px;
+  }
+  .chk .lbl b{font-size:14px;font-weight:700;display:block}
+  .chk .lbl span{font-size:12px;color:var(--muted)}
+  .chk input:checked ~ .lbl b{text-decoration:line-through;text-decoration-color:rgba(233,235,244,.4)}
+  .setup-progress{height:7px;background:var(--surface2);border-radius:999px;overflow:hidden;margin-bottom:12px;border:1px solid var(--border)}
+  .setup-progress i{display:block;height:100%;background:linear-gradient(90deg,var(--accent2),var(--ok));border-radius:999px;transition:width .25s}
+
+  /* ---------- acciones ---------- */
+  .axn{
+    display:flex;gap:12px;align-items:flex-start;
+    background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+    padding:14px 16px;margin-bottom:10px;
+  }
+  .axn .prio{
+    flex:0 0 auto;font-size:10.5px;font-weight:800;letter-spacing:.06em;
+    border-radius:6px;padding:3px 8px;margin-top:2px;
+  }
+  .prio.hoy{background:rgba(255,107,122,.14);color:var(--hot);border:1px solid rgba(255,107,122,.4)}
+  .prio.sem{background:rgba(245,180,83,.10);color:var(--warn);border:1px solid rgba(245,180,83,.35)}
+  .prio.next{background:rgba(139,123,255,.10);color:var(--accent);border:1px solid rgba(139,123,255,.35)}
+  .axn .txt b{font-size:14px;display:block}
+  .axn .txt span{font-size:12.5px;color:var(--muted)}
+
+  footer{margin-top:44px;text-align:center;font-size:11.5px;color:var(--muted)}
+
+  @media(min-width:760px){
+    .statbar{grid-template-columns:repeat(4,1fr)}
+    .board{display:grid;grid-template-columns:repeat(5,1fr);overflow:visible}
+    .col{min-width:0;flex:1}
+    .addform .fields{flex-direction:row}
+    .btn-add{width:auto;padding:11px 26px}
+    .tt-grid{grid-template-columns:repeat(2,1fr)}
+    .setup-list{display:grid;grid-template-columns:repeat(2,1fr)}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="brand">
+      <h1>CLIPEYA — HQ</h1>
+      <span class="tag">Agencia de clips · Gerard × Andy</span>
+    </div>
+    <div class="statbar">
+      <div class="stat"><b class="a" id="stat-pipe">–</b><span>en pipeline</span></div>
+      <div class="stat"><b class="g">1</b><span>demo publicada</span></div>
+      <div class="stat"><b class="c">5</b><span>TTs en producción</span></div>
+      <div class="stat"><b class="w" id="stat-setup">–</b><span>setup completado</span></div>
+    </div>
+  </header>
+
+  <!-- 1 · PIPELINE -->
+  <section id="pipeline">
+    <div class="sec-head">
+      <h2><span class="n">01</span>Pipeline de clientes</h2>
+      <span class="sec-sub">Plan hablado el 20-ago · se guarda en este navegador</span>
+    </div>
+    <div class="flow">
+      <span class="step">Demo</span><span class="arr">→</span>
+      <span class="step">Cuestionario (lo personaliza a su gusto)</span><span class="arr">→</span>
+      <span class="step">Llamada de cierre</span><span class="arr">→</span>
+      <span class="step">Estructurar agencia</span><span class="arr">→</span>
+      <span class="step">Drop</span>
+    </div>
+    <div class="board" id="board"></div>
+    <form class="addform card" id="addform">
+      <div class="fields">
+        <input type="text" id="f-name" placeholder="Nombre del prospecto" maxlength="60" required>
+        <input type="text" id="f-note" placeholder="Nota (nicho, de dónde viene…)" maxlength="90">
+      </div>
+      <button type="submit" class="btn-add">+ Añadir a Prospecto</button>
+    </form>
+  </section>
+
+  <!-- 2 · DEMOS -->
+  <section id="demos">
+    <div class="sec-head">
+      <h2><span class="n">02</span>Demos</h2>
+      <span class="sec-sub">1 publicada</span>
+    </div>
+    <div class="card demo-card">
+      <div class="demo-top">
+        <span class="demo-name">Demo · Luis Carmelo</span>
+        <span class="pill ok">Publicada 20-ago</span>
+      </div>
+      <p class="demo-meta">Primera demo de cliente de Clipeya. Enviada y comentada con Andy (9 audios de feedback, ya transcritos). Siguiente paso del plan: cuestionario para que la personalice a su gusto → llamada de cierre.</p>
+      <div><a class="btn-link" href="https://arboogerard-design.github.io/clipeya-demos/luis_carmelo/" target="_blank" rel="noopener">Abrir demo ↗</a></div>
+    </div>
+  </section>
+
+  <!-- 3 · CONTENIDO ORGÁNICO -->
+  <section id="organico">
+    <div class="sec-head">
+      <h2><span class="n">03</span>Contenido orgánico — 5 TTs</h2>
+      <span class="sec-sub">Guiones cerrados 20-ago · 0 renders aún · toca el estado para actualizarlo</span>
+    </div>
+    <div class="tt-grid" id="ttgrid"></div>
+    <p class="sec-sub" style="margin-top:10px">Formato: 9:16 · 15-25 s · texto grande sobre b-roll · sin cara · <b>nada se publica sin revisión de los dos, pieza a pieza</b>.</p>
+  </section>
+
+  <!-- 4 · SETUP -->
+  <section id="setup">
+    <div class="sec-head">
+      <h2><span class="n">04</span>Setup de infraestructura</h2>
+      <span class="sec-sub" id="setup-sub">–</span>
+    </div>
+    <div class="setup-progress"><i id="setup-bar" style="width:0%"></i></div>
+    <div class="setup-list" id="setuplist"></div>
+  </section>
+
+  <!-- 5 · PRÓXIMAS ACCIONES -->
+  <section id="acciones">
+    <div class="sec-head">
+      <h2><span class="n">05</span>Próximas acciones</h2>
+      <span class="sec-sub">Del barrido del 20-ago</span>
+    </div>
+    <div class="axn">
+      <span class="prio hoy">HOY</span>
+      <div class="txt">
+        <b>Cerrar a Luis Carmelo</b>
+        <span>Escribirle ya («cuando le digas le metemos»), mandarle el cuestionario de personalización y agendar la llamada de cierre. Objetivo: 500 € por el embudo. Andy disponible tarde-noche, a cualquier hora.</span>
+      </div>
+    </div>
+    <div class="axn">
+      <span class="prio sem">SEMANA</span>
+      <div class="txt">
+        <b>Dominio de Clipeya</b>
+        <span>Recuperar la cuenta de Hostalia de Andy (no la recuerda) o comprar el dominio directamente. Desbloquea web y correo profesional. El nombre «clipeya» está libre de todo.</span>
+      </div>
+    </div>
+    <div class="axn">
+      <span class="prio sem">SEMANA</span>
+      <div class="txt">
+        <b>Primeras publicaciones</b>
+        <span>Montar los 5 TTs con el motor, revisarlos entre los dos y arrancar el orgánico en el IG ya creado (y abrir TikTok). Nada sale sin OK de ambos.</span>
+      </div>
+    </div>
+    <div class="axn">
+      <span class="prio next">DESPUÉS</span>
+      <div class="txt">
+        <b>Estructurar la agencia → drop</b>
+        <span>Plan de Andy: dejar bien finalizada la estructura de la agencia y, con esas estructuras, tirar los automatismos del drop. Antes: meet Gerard × Andy (el del 20-ago se aplazó) + repo de instalación 1-prompt para el Claude de Andy.</span>
+      </div>
+    </div>
+  </section>
+
+  <footer>CLIPEYA — HQ · panel local · los cambios se guardan solo en este navegador · datos del barrido 20-ago-2026</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var LS_PIPE = "clipeya_pipe_v1";
+  var LS_TT   = "clipeya_tt_v1";
+  var LS_SET  = "clipeya_setup_v1";
+
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+  function load(key, fallback){
+    try{
+      var raw = localStorage.getItem(key);
+      if(raw !== null){ return JSON.parse(raw); }
+    }catch(e){}
+    return fallback;
+  }
+  function save(key, val){
+    try{ localStorage.setItem(key, JSON.stringify(val)); }catch(e){}
+  }
+
+  /* ============ 1 · PIPELINE ============ */
+  var COLS = ["Prospecto","Demo enviada","Cuestionario","Llamada","Cerrado"];
+  var pipe = load(LS_PIPE, null);
+  if(!Array.isArray(pipe)){
+    pipe = [{ id:"lc-seed", name:"Luis Carmelo", note:"Vino el 17-ago · demo enviada 20-ago · objetivo 500 € embudo", col:1 }];
+    save(LS_PIPE, pipe);
+  }
+
+  var board = document.getElementById("board");
+
+  function renderBoard(){
+    var html = "";
+    for(var c = 0; c < COLS.length; c++){
+      var cards = pipe.filter(function(p){ return p.col === c; });
+      html += '<div class="col"><div class="col-head"><h3>' + esc(COLS[c]) + '</h3><span class="count">' + cards.length + '</span></div>';
+      if(cards.length === 0){
+        html += '<div class="empty">vacío</div>';
+      }
+      for(var i = 0; i < cards.length; i++){
+        var p = cards[i];
+        html += '<div class="kcard">'
+          + '<div class="name">' + esc(p.name) + '</div>'
+          + (p.note ? '<div class="note">' + esc(p.note) + '</div>' : '')
+          + '<div class="acts">'
+          + '<button type="button" data-mv="-1" data-id="' + esc(p.id) + '"' + (c === 0 ? ' disabled' : '') + ' title="Mover atrás">◀</button>'
+          + '<button type="button" data-mv="1" data-id="' + esc(p.id) + '"' + (c === COLS.length - 1 ? ' disabled' : '') + ' title="Mover adelante">▶</button>'
+          + '<button type="button" class="del" data-del="1" data-id="' + esc(p.id) + '" title="Eliminar">✕</button>'
+          + '</div></div>';
+      }
+      html += '</div>';
+    }
+    board.innerHTML = html;
+    document.getElementById("stat-pipe").textContent = String(pipe.length);
+  }
+
+  board.addEventListener("click", function(ev){
+    var t = ev.target;
+    if(t.tagName !== "BUTTON"){ return; }
+    var id = t.getAttribute("data-id");
+    var item = null;
+    for(var i = 0; i < pipe.length; i++){ if(pipe[i].id === id){ item = pipe[i]; break; } }
+    if(!item){ return; }
+    if(t.getAttribute("data-del")){
+      if(window.confirm("¿Eliminar «" + item.name + "» del pipeline?")){
+        pipe = pipe.filter(function(p){ return p.id !== id; });
+        save(LS_PIPE, pipe); renderBoard();
+      }
+      return;
+    }
+    var mv = parseInt(t.getAttribute("data-mv"), 10);
+    if(!isNaN(mv)){
+      var next = item.col + mv;
+      if(next >= 0 && next < COLS.length){
+        item.col = next;
+        save(LS_PIPE, pipe); renderBoard();
+      }
+    }
+  });
+
+  document.getElementById("addform").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var nameEl = document.getElementById("f-name");
+    var noteEl = document.getElementById("f-note");
+    var name = nameEl.value.trim();
+    if(!name){ return; }
+    pipe.push({
+      id: "p" + Date.now().toString(36) + Math.random().toString(36).slice(2,6),
+      name: name.slice(0,60),
+      note: noteEl.value.trim().slice(0,90),
+      col: 0
+    });
+    save(LS_PIPE, pipe);
+    nameEl.value = ""; noteEl.value = "";
+    renderBoard();
+  });
+
+  renderBoard();
+
+  /* ============ 3 · TTs ============ */
+  var TT_STATES = ["Guion listo","Montado","Revisado","Publicado"];
+  var TTS = [
+    { id:"tt1", name:"La mina sin excavar", hook:"«Tu podcast de 1 hora esconde 12 clips virales»", beats:"Dolor → dato. 1 h de grabación, el 90% muere en el largo; los clips traen los seguidores nuevos. CTA: guarda esto." },
+    { id:"tt2", name:"Por qué tus clips no retienen", hook:"«Tus clips mueren en el segundo 2. Estas son las 3 causas»", beats:"Educacional, 3 señales: hook con contexto, sin subs palabra a palabra, corte donde muere la atención." },
+    { id:"tt3", name:"Grabas 1 vez, publicas 30", hook:"«Graba 1 vez al mes. Publica todos los días»", beats:"Sistema: 1 grabación larga → 10 clips + 10 frases + 10 historias. Visual: pantalla dividida bruto → piezas." },
+    { id:"tt4", name:"El error del creador ocupado", hook:"«Pagas editor, cámara y micro… y publicas 2 veces al mes»", beats:"Espejo incómodo: el cuello no es grabar, es ENTREGAR. La constancia gana al equipo caro." },
+    { id:"tt5", name:"Antes/después de un clip", hook:"«El mismo momento. Dos destinos.»", beats:"Demo anónima: clip crudo vs. clip con hook adelantado, subs karaoke y corte al beat. La diferencia es la edición." }
+  ];
+  var ttState = load(LS_TT, {});
+
+  function renderTTs(){
+    var html = "";
+    for(var i = 0; i < TTS.length; i++){
+      var t = TTS[i];
+      var s = typeof ttState[t.id] === "number" ? ttState[t.id] : 0;
+      if(s < 0 || s >= TT_STATES.length){ s = 0; }
+      html += '<div class="tt">'
+        + '<div class="tt-top"><div><span class="tt-id">TT-' + (i+1) + '</span> <span class="tt-title">' + esc(t.name) + '</span></div>'
+        + '<span class="st" role="button" tabindex="0" data-tt="' + t.id + '" data-s="' + s + '" title="Toca para cambiar de estado">' + esc(TT_STATES[s]) + '</span></div>'
+        + '<div class="tt-hook">' + esc(t.hook) + '</div>'
+        + '<div class="tt-beats">' + esc(t.beats) + '</div>'
+        + '</div>';
+    }
+    document.getElementById("ttgrid").innerHTML = html;
+  }
+
+  function cycleTT(el){
+    var id = el.getAttribute("data-tt");
+    var s = typeof ttState[id] === "number" ? ttState[id] : 0;
+    ttState[id] = (s + 1) % TT_STATES.length;
+    save(LS_TT, ttState);
+    renderTTs();
+  }
+  document.getElementById("ttgrid").addEventListener("click", function(ev){
+    var el = ev.target.closest(".st");
+    if(el){ cycleTT(el); }
+  });
+  document.getElementById("ttgrid").addEventListener("keydown", function(ev){
+    if((ev.key === "Enter" || ev.key === " ") && ev.target.classList.contains("st")){
+      ev.preventDefault(); cycleTT(ev.target);
+    }
+  });
+
+  renderTTs();
+
+  /* ============ 4 · SETUP ============ */
+  var SETUP = [
+    { id:"ig",      done:true,  name:"Instagram de Clipeya",  desc:"Creado el 18-ago (nombre «clipeya» libre de todo)" },
+    { id:"gmail",   done:true,  name:"Gmail de la agencia",   desc:"adminclipeya@gmail.com · creado el 18-ago" },
+    { id:"dominio", done:false, name:"Dominio",               desc:"Pendiente en Hostalia — recuperar la cuenta de Andy o comprarlo" },
+    { id:"tiktok",  done:false, name:"TikTok",                desc:"Sin crear — necesario para los 5 TTs" },
+    { id:"web",     done:false, name:"Web / landing",         desc:"Pendiente — detrás del dominio" }
+  ];
+  var setupState = load(LS_SET, {});
+
+  function setupDone(item){
+    return typeof setupState[item.id] === "boolean" ? setupState[item.id] : item.done;
+  }
+
+  function renderSetup(){
+    var html = "", done = 0;
+    for(var i = 0; i < SETUP.length; i++){
+      var it = SETUP[i];
+      var d = setupDone(it);
+      if(d){ done++; }
+      html += '<label class="chk"><input type="checkbox" data-setup="' + it.id + '"' + (d ? ' checked' : '') + '>'
+        + '<span class="lbl"><b>' + esc(it.name) + '</b><span>' + esc(it.desc) + '</span></span></label>';
+    }
+    document.getElementById("setuplist").innerHTML = html;
+    var pct = Math.round(done / SETUP.length * 100);
+    document.getElementById("setup-bar").style.width = pct + "%";
+    document.getElementById("setup-sub").textContent = done + " de " + SETUP.length + " listos";
+    document.getElementById("stat-setup").textContent = done + "/" + SETUP.length;
+  }
+
+  document.getElementById("setuplist").addEventListener("change", function(ev){
+    var id = ev.target.getAttribute("data-setup");
+    if(id){
+      setupState[id] = ev.target.checked;
+      save(LS_SET, setupState);
+      renderSetup();
+    }
+  });
+
+  renderSetup();
+})();
+</script>
+</body>
+</html>
